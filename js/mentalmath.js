@@ -1,7 +1,7 @@
 // Niveaus bepalen het getallenbereik/tempo; de bewerking (OPERATIONS) bepaalt
 // welke som-types er langskomen. Beide zijn onafhankelijk instelbaar via chips.
 const LEVELS = {
-  makkelijk: { min: 1, max: 9, time: 30, neg: false, mulMin: 1, mulMax: 10 },
+  makkelijk: { min: 2, max: 9, time: 30, neg: false, mulMin: 1, mulMax: 10 },
   gemiddeld: { min: 2, max: 30, time: 30, neg: false, mulMin: 2, mulMax: 12 },
   gevorderd: { min: 5, max: 100, time: 30, neg: true, mulMin: 3, mulMax: 20 },
   expert: { min: 10, max: 500, time: 30, neg: true, mulMin: 5, mulMax: 25 },
