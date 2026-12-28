@@ -74,20 +74,35 @@ function timeAgo(iso) {
   return Math.round(diffMin / 60) + " u geleden";
 }
 
+// Knop onder de nieuwsartikelen: maandag "vooruitblik" (outlook.js),
+// vrijdag "terugblik" (summary.js). Gebaseerd op de dag in België, niet op
+// de lokale klok van het toestel, zodat dit altijd klopt.
+function weeklyButtonHtml() {
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Brussels", weekday: "short" }).format(new Date());
+  if (day === "Mon") {
+    return `<a class="btn primary weekly-btn" href="/api/outlook" target="_blank" rel="noopener">🔭 5 dingen om deze week naar uit te kijken</a>`;
+  }
+  if (day === "Fri") {
+    return `<a class="btn primary weekly-btn" href="/api/summary" target="_blank" rel="noopener">🗞️ 5 dingen die deze week zijn gebeurd</a>`;
+  }
+  return "";
+}
+
 async function loadNews() {
   const el = document.getElementById("news-list");
+  const weeklyBtn = weeklyButtonHtml();
   try {
     const res = await fetch("/api/news");
     const data = await res.json();
-    if (!data.items?.length) { el.innerHTML = '<div class="empty-state">Geen recent nieuws (laatste 12u) gevonden.</div>'; return; }
+    if (!data.items?.length) { el.innerHTML = '<div class="empty-state">Geen recent nieuws (laatste 12u) gevonden.</div>' + weeklyBtn; return; }
     el.innerHTML = data.items.map((it) => `
       <div class="news-item">
         <a href="${it.url}" target="_blank" rel="noopener">${it.title}</a>
         <div class="meta">${it.source} · ${it.category} · ${timeAgo(it.pubDate)}</div>
         ${it.description ? `<div class="desc">${it.description}</div>` : ""}
-      </div>`).join("");
+      </div>`).join("") + weeklyBtn;
   } catch (err) {
-    el.innerHTML = '<div class="empty-state">Nieuws kon niet geladen worden.</div>';
+    el.innerHTML = '<div class="empty-state">Nieuws kon niet geladen worden.</div>' + weeklyBtn;
   }
 }
 loadNews();
