@@ -1,8 +1,14 @@
 {
   "version": 2,
   "functions": {
-    "api/*.js": { "memory": 128, "maxDuration": 10 }
+    "api/*.js": { "memory": 128, "maxDuration": 10 },
+    "api/outlook.js": { "memory": 256, "maxDuration": 30 },
+    "api/summary.js": { "memory": 256, "maxDuration": 30 }
   },
+  "crons": [
+    { "path": "/api/outlook", "schedule": "45 5 * * 1" },
+    { "path": "/api/summary", "schedule": "45 5 * * 5" }
+  ],
   "headers": [
     {
       "source": "/sw.js",
