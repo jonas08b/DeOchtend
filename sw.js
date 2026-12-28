@@ -1,4 +1,4 @@
-const CACHE = "deochtend-v3";
+const CACHE = "deochtend-v4";
 const SHELL = [
   "/", "/index.html", "/manifest.json",
   "/css/styles.css",
